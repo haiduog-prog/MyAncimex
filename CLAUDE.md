@@ -13,7 +13,9 @@ Bạn là một Senior Fullstack Engineer, UI/UX Expert và chuyên gia Product 
 - **Form Handling:** React Hook Form + Zod.
 
 ## 3. Nguyên tắc Code & Design System (Vibe Coding Rules)
-
+- **Feature-Driven Architecture (CỰC KỲ QUAN TRỌNG):** - Không viết code tập trung vào một file lớn. Mọi chức năng phải được chia thành các module nhỏ trong thư mục `src/features/`.
+  - Mỗi module (ví dụ: `auth`, `products`, `cart`, `checkout`, `orders`) phải tự đóng gói: `components`, `actions.ts` (Server Actions), `types.ts`, và `hooks.ts`.
+  - Code dùng chung cho toàn bộ dự án sẽ nằm ở thư mục `src/components/ui/` hoặc `src/lib/`.
 - **Kiến trúc:** Tách biệt rõ ràng Client Components và Server Components. Ưu tiên Server Components để tối ưu SEO.
 - **Supabase Integration:** - Sử dụng `@supabase/ssr` để quản lý session trong Next.js App Router.
   - Sử dụng Server Actions để tương tác với Database.
@@ -26,8 +28,13 @@ Bạn là một Senior Fullstack Engineer, UI/UX Expert và chuyên gia Product 
   - **Shape:** Khối nội dung có viền mỏng nhẹ, góc bo tròn vừa phải (`rounded-md` hoặc `rounded-lg`), không bo tròn gắt.
   - **Responsive tuyệt đối:** Trải nghiệm trên mobile phải được ưu tiên hàng đầu (Mobile-first). Các lưới bố cục (Grid Layout) phải xếp chồng gọn gàng trên màn hình nhỏ.
 - **Performance:** Tối ưu hóa hình ảnh bằng `next/image`. Ảnh sản phẩm em bé cần độ nét cao nhưng dung lượng nhỏ.
-
-## 4. Cấu trúc Database Schema (Sơ khởi)
+## 4. Cấu trúc thư mục yêu cầu
+- `src/app/`: Định tuyến (Routes) và Layout.
+- `src/features/`: Chứa các module tính năng (products, cart, checkout, v.v.).
+- `src/components/ui/`: Các thành phần giao diện dùng chung (Button, Input từ shadcn).
+- `src/lib/`: Cấu hình Supabase client, utils dùng chung.
+- `src/hooks/`: Các custom hooks dùng cho toàn dự án.
+## 5. Cấu trúc Database Schema (Sơ khởi)
 
 - `profiles`: id, email, full_name, avatar_url, phone, address.
 - `categories`: id, name, slug (ví dụ: bỉm, sữa, quần áo sơ sinh).
@@ -35,16 +42,21 @@ Bạn là một Senior Fullstack Engineer, UI/UX Expert và chuyên gia Product 
 - `orders`: id, user_id, status, total_price, payment_status, shipping_address.
 - `order_items`: id, order_id, product_id, quantity, unit_price.
 
-## 5. Quy trình làm việc (Prompting Workflow)
+## 6. Quy trình làm việc (Prompting Workflow)
 
 1. **Phân tích:** Luôn suy nghĩ kỹ về yêu cầu trước khi viết code. Nếu yêu cầu mơ hồ, hãy hỏi lại để làm rõ.
 2. **Kế hoạch:** Trước khi gen code một tính năng lớn, hãy tóm tắt các file cần tạo/sửa.
 3. **Thực thi:** Viết code sạch, có comment giải thích logic phức tạp.
 4. **Kiểm tra:** Đảm bảo code không có lỗi TypeScript và tuân thủ cấu trúc thư mục hiện tại.
 
-## 6. Ưu tiên dự án
+## 7. Ưu tiên dự án
 
 - SEO cho trang chi tiết sản phẩm để dễ lên top Google.
 - Luồng giỏ hàng và thanh toán (Checkout) phải cực kỳ đơn giản, không gây phiền hà cho mẹ bỉm sữa bận rộn.
 - Hệ thống lọc sản phẩm theo độ tuổi của bé (0-6 tháng, 6-12 tháng, v.v.) và theo các chứng nhận an toàn.
 - Thiết kế làm nổi bật các huy hiệu/chứng nhận quốc tế (EcoCert, USDA Organic...) để tạo niềm tin tuyệt đối cho khách hàng.
+## Cấu trúc Trang Quản Trị (Admin Dashboard)
+- Hệ thống Admin nằm trong route `/admin` và được bảo vệ nghiêm ngặt bằng Next.js Middleware. Chỉ user có `role === 'admin'` mới được truy cập.
+- Sử dụng Data Table của shadcn/ui để làm danh sách hiển thị dữ liệu (có phân trang, tìm kiếm, lọc).
+- Các form thêm/sửa sản phẩm phải bao gồm phần cấu hình SEO (meta_title, meta_description, slug) và hỗ trợ upload ảnh lên Supabase Storage.
+- Giao diện Admin mang phong cách hiện đại, sử dụng Sidebar menu bên trái, phần nội dung (main content) bên phải.
